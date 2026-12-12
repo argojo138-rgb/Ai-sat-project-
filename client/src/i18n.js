@@ -1,0 +1,91 @@
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+
+const resources = {
+  en: {
+    translation: {
+      brand: 'RESCUE360',
+      brandTag: 'AI Command',
+      subtitle: 'AI Satellite Intelligence & Emergency Response',
+      navDashboard: 'Dashboard',
+      navIntelligence: 'Intelligence',
+      navIncidents: 'Incidents',
+      navOperations: 'Operations',
+      navInfrastructure: 'Infrastructure',
+      navResources: 'Resources & Evac',
+      navAnalytics: 'Analytics',
+      liveMap: 'Live Tactical Map',
+      ambulances: 'Fleet & Vehicles',
+      hospitals: 'Hospitals & ICU',
+      safeZones: 'Safe Zones & Shelters',
+      alerts: 'Emergency Alerts',
+      injuryHelp: 'Injury Triage',
+      weather: 'Weather Radar',
+      analytics: 'Analytics & AI',
+      satellite: 'Satellite Earth Obs.',
+      predictions: 'Disaster Prediction',
+      accidents: 'Road Accident CV',
+      sosGateway: 'SOS & QR Pass',
+      tracker: 'Citizen Tracker',
+      community: 'Missing & Volunteers',
+      bloodBank: 'Blood Bank Portal',
+      adminPanel: 'Command Center',
+      sos: 'QUICK SOS',
+      searchPlaceholder: 'Search zones, hospitals, tracking code...',
+      riskScore: 'AI Risk Score',
+      evacuation: 'Evacuation Route',
+      login: 'Sign In',
+      logout: 'Sign Out',
+      exportPdf: 'Export PDF Report',
+    },
+  },
+  ta: {
+    translation: {
+      brand: 'RESCUE360',
+      brandTag: 'AI கட்டளை மையம்',
+      subtitle: 'செயற்கைக்கோள் நுண்ணறிவு & அவசர மீட்பு தளம்',
+      navDashboard: 'முகப்பு',
+      navIntelligence: 'நுண்ணறிவு',
+      navIncidents: 'நிகழ்வுகள்',
+      navOperations: 'செயல்பாடுகள்',
+      navInfrastructure: 'உள்கட்டமைப்பு',
+      navResources: 'வளங்கள் & வெளியேற்றம்',
+      navAnalytics: 'பகுப்பாய்வு',
+      liveMap: 'நேரடி தந்திரோபாய வரைபடம்',
+      ambulances: 'மீட்பு வாகனங்கள்',
+      hospitals: 'மருத்துவமனை & ICU',
+      safeZones: 'பாதுகாப்பு முகாம்கள்',
+      alerts: 'அவசர எச்சரிக்கைகள்',
+      injuryHelp: 'காயம் & உதவி',
+      weather: 'வானிலை ரேடார்',
+      analytics: 'AI பகுப்பாய்வு',
+      satellite: 'செயற்கைக்கோள் கண்காணிப்பு',
+      predictions: 'பேரிடர் கணிப்பு',
+      accidents: 'சாலை விபத்து AI',
+      sosGateway: 'SOS & QR அனுமதி',
+      tracker: 'குடிமக்கள் கண்காணிப்பு',
+      community: 'தன்னார்வலர்கள்',
+      bloodBank: 'இரத்த வங்கி',
+      adminPanel: 'கட்டளை மையம்',
+      sos: 'அவசர SOS',
+      searchPlaceholder: 'மண்டலம், மருத்துவமனை, குறியீடு தேடுக...',
+      riskScore: 'AI ஆபத்து மதிப்பீடு',
+      evacuation: 'வெளியேற்றப் பாதை',
+      login: 'உள்நுழைக',
+      logout: 'வெளியேறு',
+      exportPdf: 'PDF அறிக்கை',
+    },
+  },
+};
+
+const savedLang = localStorage.getItem('rescue360_lang') || localStorage.getItem('aegis_lang');
+const initialLang = savedLang === 'ta' ? 'ta' : 'en';
+
+i18n.use(initReactI18next).init({
+  resources,
+  lng: initialLang,
+  fallbackLng: 'en',
+  interpolation: { escapeValue: false },
+});
+
+export default i18n;
